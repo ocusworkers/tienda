@@ -1,1 +1,128 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oculus Digital (modo prueba)</title><style>body{font-family:system-ui;max-width:480px;margin:auto;padding:16px}button,a.d{display:block;width:100%;box-sizing:border-box;padding:14px;margin:10px 0;font-size:1rem}</style></head><body><h1>Oculus Digital (modo prueba)</h1><button data-sku="M2-DIG-01">Control de Caja, IVA y F29 · $7.990</button><button data-sku="M2-DIG-02">Kit WhatsApp Business · $14.990</button><button data-sku="M2-DIG-03">Control de Inventario · $7.990</button><button data-sku="M2-DIG-04">Cotizador y Calculadora de Precios · $6.990</button><p id="m"></p><script>const API='https://xacelishfvdttksnyse.supabase.co/functions/v1/tienda';document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const r=await fetch(API+'/comprar?sku='+b.dataset.sku,{method:'POST'});const j=await r.json();if(!j.pago)throw 0;location.href=j.pago}catch{m.textContent='No disponible. Intenta de nuevo.';b.disabled=false}})</script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oculus Digital · Herramientas listas para PyMEs</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#111827;--muted:#5b6472;--line:#e5e7eb;--brand:#0f766e;--brand-d:#0b5e57;--badge:#e6f4f2;--warn:#991b1b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  .wrap{max-width:760px;margin:auto;padding:28px 16px 40px}
+  header{margin-bottom:22px}
+  .tag{display:inline-block;background:var(--badge);color:var(--brand);font-weight:600;font-size:.78rem;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  h1{margin:0 0 6px;font-size:1.75rem;letter-spacing:-.02em}
+  .sub{margin:0;color:var(--muted);font-size:.98rem}
+  .grid{display:grid;gap:14px;margin-top:20px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .sku{font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+  .pill{font-size:.7rem;font-weight:600;background:#f3f4f6;color:#374151;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .card h2{margin:0;font-size:1.08rem;line-height:1.25}
+  .card p{margin:0;color:var(--muted);font-size:.88rem}
+  ul{margin:2px 0 4px;padding-left:18px;color:#374151;font-size:.84rem}
+  li{margin-bottom:3px}
+  .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .price{font-size:1.22rem;font-weight:700;letter-spacing:-.01em}
+  .price small{display:block;font-size:.7rem;font-weight:500;color:var(--muted)}
+  button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:600;font-size:.9rem;cursor:pointer}
+  button:hover{background:var(--brand-d)}
+  button:disabled{opacity:.6;cursor:wait}
+  #m{min-height:1.4em;margin:16px 0 0;font-size:.9rem;font-weight:500;color:var(--warn);text-align:center}
+  .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px;text-align:center;font-size:.78rem;color:var(--muted)}
+  .trust div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 6px}
+  footer{margin-top:20px;font-size:.76rem;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">Descarga inmediata · 100% digital</span>
+    <h1>Oculus Digital</h1>
+    <p class="sub">Plantillas y kits listos para ordenar tu negocio en minutos, sin contratos mensuales ni instalaciones.</p>
+  </header>
+
+  <main class="grid">
+    <article class="card">
+      <div class="top"><span class="sku">M2-DIG-01</span><span class="pill">Excel v2.1</span></div>
+      <h2>Control de Caja, Margen, IVA y F29</h2>
+      <p>Ordena tus ventas, gastos e IVA estimado para saber cuánto ganas realmente.</p>
+      <ul><li>Fórmulas protegidas y validadas</li><li>Resumen mensual listo para revisar</li></ul>
+      <div class="foot">
+        <div class="price">$7.990<small>Pago único CLP</small></div>
+        <button data-sku="M2-DIG-01">Comprar</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="top"><span class="sku">M2-DIG-02</span><span class="pill">Excel + Asistente HTML</span></div>
+      <h2>Kit WhatsApp Business AutoConfig</h2>
+      <p>Arma respuestas rápidas, catálogo y cobros sin coordinación manual.</p>
+      <ul><li>Asistente HTML interactivo incluido</li><li>Plantillas para clientes y fiados</li></ul>
+      <div class="foot">
+        <div class="price">$14.990<small>Pago único CLP</small></div>
+        <button data-sku="M2-DIG-02">Comprar</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="top"><span class="sku">M2-DIG-03</span><span class="pill">Excel v2.1</span></div>
+      <h2>Control de Inventario y Alertas</h2>
+      <p>Evita quiebres de stock y detecta productos estancados a tiempo.</p>
+      <ul><li>Alertas automáticas de reposición</li><li>Costo total y rotación en una vista</li></ul>
+      <div class="foot">
+        <div class="price">$7.990<small>Pago único CLP</small></div>
+        <button data-sku="M2-DIG-03">Comprar</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="top"><span class="sku">M2-DIG-04</span><span class="pill">Excel v2.1</span></div>
+      <h2>Cotizador y Calculadora de Precios</h2>
+      <p>Calcula precios que sí dejan margen descontando costos y comisiones.</p>
+      <ul><li>Evita vender bajo costo</li><li>Cotización rápida para enviar</li></ul>
+      <div class="foot">
+        <div class="price">$6.990<small>Pago único CLP</small></div>
+        <button data-sku="M2-DIG-04">Comprar</button>
+      </div>
+    </article>
+  </main>
+
+  <p id="m" role="status"></p>
+
+  <section class="trust">
+    <div><strong>Pago seguro</strong><br>Mercado Pago</div>
+    <div><strong>Entrega 48h</strong><br>Enlace directo tras pago</div>
+    <div><strong>Sin contratos</strong><br>Pago único, uso tuyo</div>
+  </section>
+
+  <footer>
+    Herramientas de apoyo de gestión interna; no constituyen asesoría contable, tributaria ni sanitaria.
+  </footer>
+</div>
+
+<script>
+const API = 'https://xacelishfvdttksnyse.supabase.co/functions/v1/tienda';
+const msg = document.getElementById('m');
+document.querySelectorAll('button[data-sku]').forEach(b => {
+  b.onclick = async () => {
+    const label = b.textContent;
+    b.disabled = true;
+    b.textContent = 'Abriendo…';
+    msg.textContent = '';
+    try {
+      const r = await fetch(API + '/comprar?sku=' + b.dataset.sku, { method: 'POST' });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.pago) throw new Error(j.error || 'No disponible. Intenta de nuevo.');
+      location.href = j.pago;
+    } catch (e) {
+      msg.textContent = e.message || 'No disponible. Intenta de nuevo.';
+      b.disabled = false;
+      b.textContent = label;
+    }
+  };
+});
+</script>
+</body>
+</html>
