@@ -1,1 +1,85 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tu descarga</title><style>body{font-family:system-ui;max-width:480px;margin:auto;padding:16px}button,a.d{display:block;width:100%;box-sizing:border-box;padding:14px;margin:10px 0;font-size:1rem}</style></head><body><h1>Tu descarga</h1><p id="m">Confirmando tu pago…</p><div id="l"></div><p>Guarda esta página: el enlace dura 48 horas.</p><script>const API='https://xacelishfvdttksnyse.supabase.co/functions/v1/tienda';let n=0;async function go(){try{const r=await fetch(API+'/descarga?order='+encodeURIComponent(new URLSearchParams(location.search).get('order')||''));const j=await r.json();if(j.links){m.textContent='Pago confirmado.';for(const x of j.links){const a=document.createElement('a');a.className='d';a.href=x.url+'&download='+encodeURIComponent(x.file);a.textContent='Descargar '+x.file;l.append(a)}return}if(r.status!==202){m.textContent=j.error;return}}catch{}if(++n<30)setTimeout(go,4000);else m.textContent='Aún sin confirmar. Recarga en unos minutos.'}go()</script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu descarga · Oculus Digital</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#111827;--muted:#5b6472;--line:#e5e7eb;--brand:#0f766e;--brand-d:#0b5e57;--badge:#e6f4f2;--warn:#991b1b;--warn-bg:#fef2f2}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding:20px 16px;line-height:1.45}
+  .card{width:100%;max-width:480px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 22px;box-shadow:0 4px 18px rgba(0,0,0,.05);text-align:center}
+  .tag{display:inline-block;background:var(--badge);color:var(--brand);font-weight:600;font-size:.76rem;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+  h1{margin:0 0 8px;font-size:1.55rem;letter-spacing:-.02em}
+  #m{margin:0 auto 18px;color:var(--muted);font-size:.96rem}
+  #m.ok{color:var(--brand);font-weight:600}
+  #m.err{color:var(--warn);background:var(--warn-bg);border-radius:10px;padding:10px 12px;font-weight:500}
+  .spinner{width:28px;height:28px;margin:0 auto 14px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #l{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+  a.d{display:block;width:100%;padding:13px 16px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;border-radius:10px;word-break:break-word}
+  a.d:hover{background:var(--brand-d)}
+  .note{margin:14px 0 0;font-size:.82rem;color:var(--muted);background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .back{display:inline-block;margin-top:16px;font-size:.85rem;color:var(--brand);text-decoration:none;font-weight:600}
+  .back:hover{text-decoration:underline}
+  footer{margin-top:18px;font-size:.74rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="card">
+  <span class="tag">Oculus Digital</span>
+  <h1>Tu descarga</h1>
+  <div id="sp" class="spinner" aria-hidden="true"></div>
+  <p id="m" role="status">Confirmando tu pago con Mercado Pago…</p>
+  <div id="l"></div>
+  <p class="note">Guarda esta página en tus favoritos: el enlace de descarga estará activo durante <strong>48 horas</strong> desde la confirmación del pago.</p>
+  <a class="back" href="tienda.html">← Volver a la tienda</a>
+  <footer>Apoyo de gestión interna; no constituye asesoría contable, tributaria ni sanitaria.</footer>
+</main>
+<script>
+const API = 'https://xacelishfvdttksnyse.supabase.co/functions/v1/tienda';
+const sp = document.getElementById('sp');
+const msg = document.getElementById('m');
+const list = document.getElementById('l');
+let n = 0;
+
+function showError(text) {
+  sp.style.display = 'none';
+  msg.className = 'err';
+  msg.textContent = text;
+}
+
+async function go() {
+  const order = new URLSearchParams(location.search).get('order') || '';
+  if (!order) {
+    showError('Falta el número de pedido en el enlace.');
+    return;
+  }
+  try {
+    const r = await fetch(API + '/descarga?order=' + encodeURIComponent(order));
+    const j = await r.json().catch(() => ({}));
+    if (j.links && j.links.length) {
+      sp.style.display = 'none';
+      msg.className = 'ok';
+      msg.textContent = 'Pago confirmado. Ya puedes descargar tus archivos:';
+      for (const x of j.links) {
+        const a = document.createElement('a');
+        a.className = 'd';
+        a.href = x.url + '&download=' + encodeURIComponent(x.file);
+        a.textContent = 'Descargar ' + x.file;
+        list.append(a);
+      }
+      return;
+    }
+    if (r.status !== 202) {
+      showError(j.error || 'No se pudo validar tu pedido.');
+      return;
+    }
+  } catch {}
+  if (++n < 30) setTimeout(go, 4000);
+  else showError('El pago aún sigue sin confirmarse. Recarga esta página en unos minutos.');
+}
+go();
+</script>
+</body>
+</html>
