@@ -1,128 +1,195 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Oculus Digital · Herramientas listas para PyMEs</title>
-<style>
-  :root{--bg:#f6f7f9;--card:#fff;--ink:#111827;--muted:#5b6472;--line:#e5e7eb;--brand:#0f766e;--brand-d:#0b5e57;--badge:#e6f4f2;--warn:#991b1b}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
-  .wrap{max-width:760px;margin:auto;padding:28px 16px 40px}
-  header{margin-bottom:22px}
-  .tag{display:inline-block;background:var(--badge);color:var(--brand);font-weight:600;font-size:.78rem;padding:4px 10px;border-radius:999px;margin-bottom:10px}
-  h1{margin:0 0 6px;font-size:1.75rem;letter-spacing:-.02em}
-  .sub{margin:0;color:var(--muted);font-size:.98rem}
-  .grid{display:grid;gap:14px;margin-top:20px}
-  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-  .sku{font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
-  .pill{font-size:.7rem;font-weight:600;background:#f3f4f6;color:#374151;padding:3px 8px;border-radius:999px;white-space:nowrap}
-  .card h2{margin:0;font-size:1.08rem;line-height:1.25}
-  .card p{margin:0;color:var(--muted);font-size:.88rem}
-  ul{margin:2px 0 4px;padding-left:18px;color:#374151;font-size:.84rem}
-  li{margin-bottom:3px}
-  .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
-  .price{font-size:1.22rem;font-weight:700;letter-spacing:-.01em}
-  .price small{display:block;font-size:.7rem;font-weight:500;color:var(--muted)}
-  button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:600;font-size:.9rem;cursor:pointer}
-  button:hover{background:var(--brand-d)}
-  button:disabled{opacity:.6;cursor:wait}
-  #m{min-height:1.4em;margin:16px 0 0;font-size:.9rem;font-weight:500;color:var(--warn);text-align:center}
-  .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px;text-align:center;font-size:.78rem;color:var(--muted)}
-  .trust div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 6px}
-  footer{margin-top:20px;font-size:.76rem;color:var(--muted);text-align:center}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Oculus Digital — Herramientas para Pymes</title>
+  <style>
+    :root { --accent:#0f766e; --accent-dark:#115e59; --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 16px 48px; }
+    header { text-align:center; margin-bottom:28px; }
+    header h1 { margin:0 0 8px; font-size:1.75rem; }
+    header p { margin:0; color:var(--muted); font-size:0.98rem; }
+    .badges { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px; }
+    .badge { background:#ccfbf1; color:var(--accent-dark); font-size:0.78rem; font-weight:600; padding:4px 10px; border-radius:999px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:10px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+    .card h2 { margin:0; font-size:1.08rem; }
+    .card p { margin:0; color:var(--muted); font-size:0.9rem; flex:1; }
+    .price { font-size:1.35rem; font-weight:700; color:var(--accent-dark); }
+    button.buy { width:100%; border:0; border-radius:10px; background:var(--accent); color:#fff; font-weight:600; font-size:0.96rem; padding:12px 14px; cursor:pointer; }
+    button.buy:hover { background:var(--accent-dark); }
+    button.buy:disabled { opacity:.6; cursor:not-allowed; }
+    .note { text-align:center; color:var(--muted); font-size:0.8rem; margin-top:28px; }
+    #msg { text-align:center; color:#b91c1c; font-weight:600; min-height:22px; margin-top:14px; }
+
+    /* Modal Paso 6 */
+    .backdrop { position:fixed; inset:0; background:rgba(15,23,42,.55); display:none; align-items:center; justify-content:center; padding:16px; z-index:50; }
+    .backdrop.open { display:flex; }
+    .modal { background:#fff; width:100%; max-width:460px; border-radius:14px; padding:20px; border:1px solid var(--border); max-height:90vh; overflow:auto; }
+    .modal h3 { margin:0 0 6px; font-size:1.15rem; }
+    .modal .sub { margin:0 0 14px; font-size:0.86rem; color:var(--muted); }
+    label { display:block; font-size:0.84rem; font-weight:600; margin:10px 0 4px; }
+    input, textarea, select { width:100%; border:1px solid var(--border); border-radius:8px; padding:9px 10px; font-size:0.92rem; font-family:inherit; }
+    textarea { min-height:70px; resize:vertical; }
+    .actions { display:flex; gap:8px; margin-top:16px; }
+    .btn-sec { flex:1; border:1px solid var(--border); background:#f8fafc; color:var(--text); border-radius:10px; padding:11px; font-weight:600; cursor:pointer; }
+    .btn-pri { flex:1.4; border:0; background:var(--accent); color:#fff; border-radius:10px; padding:11px; font-weight:600; cursor:pointer; }
+    .btn-pri:disabled, .btn-sec:disabled { opacity:.6; cursor:not-allowed; }
+    .close-x { float:right; border:0; background:transparent; font-size:1.25rem; cursor:pointer; color:var(--muted); }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <span class="tag">Descarga inmediata · 100% digital</span>
-    <h1>Oculus Digital</h1>
-    <p class="sub">Plantillas y kits listos para ordenar tu negocio en minutos, sin contratos mensuales ni instalaciones.</p>
-  </header>
-
-  <main class="grid">
-    <article class="card">
-      <div class="top"><span class="sku">M2-DIG-01</span><span class="pill">Excel v2.1</span></div>
-      <h2>Control de Caja, Margen, IVA y F29</h2>
-      <p>Ordena tus ventas, gastos e IVA estimado para saber cuánto ganas realmente.</p>
-      <ul><li>Fórmulas protegidas y validadas</li><li>Resumen mensual listo para revisar</li></ul>
-      <div class="foot">
-        <div class="price">$7.990<small>Pago único CLP</small></div>
-        <button data-sku="M2-DIG-01">Comprar</button>
+  <div class="wrap">
+    <header>
+      <h1>Oculus Digital</h1>
+      <p>Plantillas y kits listos para ordenar tu negocio en minutos, con opción de indicar tus requerimientos antes de pagar.</p>
+      <div class="badges">
+        <span class="badge">Descarga inmediata 48h</span>
+        <span class="badge">Pago seguro Mercado Pago</span>
+        <span class="badge">Fórmulas protegidas v2.1</span>
       </div>
-    </article>
+    </header>
 
-    <article class="card">
-      <div class="top"><span class="sku">M2-DIG-02</span><span class="pill">Excel + Asistente HTML</span></div>
-      <h2>Kit WhatsApp Business AutoConfig</h2>
-      <p>Arma respuestas rápidas, catálogo y cobros sin coordinación manual.</p>
-      <ul><li>Asistente HTML interactivo incluido</li><li>Plantillas para clientes y fiados</li></ul>
-      <div class="foot">
-        <div class="price">$14.990<small>Pago único CLP</small></div>
-        <button data-sku="M2-DIG-02">Comprar</button>
-      </div>
-    </article>
+    <div class="grid">
+      <article class="card">
+        <h2>Control de Caja, IVA y F29</h2>
+        <p>Ingresos, egresos, margen neto, resumen mensual automático, IVA débito/crédito y gráficos.</p>
+        <div class="price">$7.990</div>
+        <button class="buy" data-sku="M2-DIG-01" data-nombre="Control de Caja, IVA y F29">Comprar y personalizar</button>
+      </article>
 
-    <article class="card">
-      <div class="top"><span class="sku">M2-DIG-03</span><span class="pill">Excel v2.1</span></div>
-      <h2>Control de Inventario y Alertas</h2>
-      <p>Evita quiebres de stock y detecta productos estancados a tiempo.</p>
-      <ul><li>Alertas automáticas de reposición</li><li>Costo total y rotación en una vista</li></ul>
-      <div class="foot">
-        <div class="price">$7.990<small>Pago único CLP</small></div>
-        <button data-sku="M2-DIG-03">Comprar</button>
-      </div>
-    </article>
+      <article class="card">
+        <h2>Kit WhatsApp Business</h2>
+        <p>Excel de control más asistente HTML interactivo para configurar respuestas, etiquetas y catálogo.</p>
+        <div class="price">$14.990</div>
+        <button class="buy" data-sku="M2-DIG-02" data-nombre="Kit WhatsApp Business">Comprar y personalizar</button>
+      </article>
 
-    <article class="card">
-      <div class="top"><span class="sku">M2-DIG-04</span><span class="pill">Excel v2.1</span></div>
-      <h2>Cotizador y Calculadora de Precios</h2>
-      <p>Calcula precios que sí dejan margen descontando costos y comisiones.</p>
-      <ul><li>Evita vender bajo costo</li><li>Cotización rápida para enviar</li></ul>
-      <div class="foot">
-        <div class="price">$6.990<small>Pago único CLP</small></div>
-        <button data-sku="M2-DIG-04">Comprar</button>
-      </div>
-    </article>
-  </main>
+      <article class="card">
+        <h2>Control de Inventario y Alertas</h2>
+        <p>Seguimiento de stock, reposición y alertas automáticas con gráfico limpio de rotación.</p>
+        <div class="price">$7.990</div>
+        <button class="buy" data-sku="M2-DIG-03" data-nombre="Control de Inventario y Alertas">Comprar y personalizar</button>
+      </article>
 
-  <p id="m" role="status"></p>
+      <article class="card">
+        <h2>Cotizador y Calculadora de Precios</h2>
+        <p>Calcula costos, comisión de pasarela, margen real y precio mínimo seguro sin perder plata.</p>
+        <div class="price">$6.990</div>
+        <button class="buy" data-sku="M2-DIG-04" data-nombre="Cotizador y Calculadora de Precios">Comprar y personalizar</button>
+      </article>
+    </div>
 
-  <section class="trust">
-    <div><strong>Pago seguro</strong><br>Mercado Pago</div>
-    <div><strong>Entrega 48h</strong><br>Enlace directo tras pago</div>
-    <div><strong>Sin contratos</strong><br>Pago único, uso tuyo</div>
-  </section>
+    <p id="msg"></p>
+    <p class="note">Herramientas de apoyo de gestión interna. No constituyen asesoría contable, tributaria, legal ni sanitaria.</p>
+  </div>
 
-  <footer>
-    Herramientas de apoyo de gestión interna; no constituyen asesoría contable, tributaria ni sanitaria.
-  </footer>
-</div>
+  <!-- Modal opcional de requerimientos (Paso 6) -->
+  <div class="backdrop" id="backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close-x" id="closeModal" aria-label="Cerrar">×</button>
+      <h3 id="modalTitle">Personaliza tu pedido (opcional)</h3>
+      <p class="sub" id="modalSub">Estos datos nos permiten dejar tu resumen listo en tu página de descarga.</p>
 
-<script>
-const API = 'https://xaceiishfvdfttksnyse.supabase.co/functions/v1/tienda';
-const msg = document.getElementById('m');
-document.querySelectorAll('button[data-sku]').forEach(b => {
-  b.onclick = async () => {
-    const label = b.textContent;
-    b.disabled = true;
-    b.textContent = 'Abriendo…';
-    msg.textContent = '';
-    try {
-      const r = await fetch(API + '/comprar?sku=' + b.dataset.sku, { method: 'POST' });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.pago) throw new Error(j.error || 'No disponible. Intenta de nuevo.');
-      location.href = j.pago;
-    } catch (e) {
-      msg.textContent = e.message || 'No disponible. Intenta de nuevo.';
-      b.disabled = false;
-      b.textContent = label;
+      <form id="reqForm">
+        <label for="negocio">Nombre de tu negocio</label>
+        <input id="negocio" maxlength="80" placeholder="Ej: Almacén Don Luis">
+
+        <label for="rubro">Rubro</label>
+        <select id="rubro">
+          <option value="">Selecciona o deja en blanco</option>
+          <option value="Minimarket / Almacén">Minimarket / Almacén</option>
+          <option value="Panadería / Pastelería">Panadería / Pastelería</option>
+          <option value="Ferretería">Ferretería</option>
+          <option value="Servicios">Servicios</option>
+          <option value="Otro">Otro</option>
+        </select>
+
+        <label for="meta">Meta mensual aproximada (CLP)</label>
+        <input id="meta" type="number" min="0" max="500000000" step="1000" placeholder="Ej: 1500000">
+
+        <label for="margen">Margen objetivo (%)</label>
+        <input id="margen" type="number" min="0" max="95" placeholder="Ej: 30">
+
+        <label for="notas">Requerimientos o comentarios específicos</label>
+        <textarea id="notas" maxlength="500" placeholder="Ej: Vendo a granel y con boleta electrónica, quiero priorizar alertas de vencimiento."></textarea>
+
+        <div class="actions">
+          <button type="button" class="btn-sec" id="skipBtn">Pagar sin personalizar</button>
+          <button type="submit" class="btn-pri" id="payBtn">Ir a pagar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API = 'https://xaceiishfvdfttksnyse.supabase.co/functions/v1/tienda';
+    const msg = document.getElementById('msg');
+    const backdrop = document.getElementById('backdrop');
+    const modalSub = document.getElementById('modalSub');
+    const form = document.getElementById('reqForm');
+    const payBtn = document.getElementById('payBtn');
+    const skipBtn = document.getElementById('skipBtn');
+    let selectedSku = null;
+
+    function closeModal() {
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      selectedSku = null;
     }
-  };
-});
-</script>
+
+    document.querySelectorAll('button.buy').forEach(btn => {
+      btn.onclick = () => {
+        msg.textContent = '';
+        selectedSku = btn.dataset.sku;
+        modalSub.textContent = btn.dataset.nombre + ' — puedes completar estos 5 campos opcionales o ir directo a pagar.';
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden', 'false');
+      };
+    });
+
+    document.getElementById('closeModal').onclick = closeModal;
+    backdrop.onclick = e => { if (e.target === backdrop) closeModal(); };
+
+    async function enviarCompra(configCliente) {
+      if (!selectedSku) return;
+      payBtn.disabled = true;
+      skipBtn.disabled = true;
+      msg.textContent = '';
+      try {
+        const res = await fetch(API + '/comprar?sku=' + encodeURIComponent(selectedSku), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(configCliente ? { config_cliente: configCliente } : {})
+        });
+        const j = await res.json();
+        if (!res.ok || !j.pago) throw new Error(j.error || 'No disponible');
+        location.href = j.pago;
+      } catch {
+        msg.textContent = 'No disponible por ahora. Intenta de nuevo en unos minutos.';
+        payBtn.disabled = false;
+        skipBtn.disabled = false;
+        closeModal();
+      }
+    }
+
+    skipBtn.onclick = () => enviarCompra(null);
+
+    form.onsubmit = e => {
+      e.preventDefault();
+      const metaVal = document.getElementById('meta').value;
+      const margenVal = document.getElementById('margen').value;
+      enviarCompra({
+        negocio: document.getElementById('negocio').value.trim(),
+        rubro: document.getElementById('rubro').value,
+        meta_mensual_clp: metaVal === '' ? null : Number(metaVal),
+        margen_objetivo_pct: margenVal === '' ? null : Number(margenVal),
+        notas: document.getElementById('notas').value.trim()
+      });
+    };
+  </script>
 </body>
 </html>
